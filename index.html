@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stillwater · Steady over comfort</title>
+  <meta name="description" content="Steady over comfort. Track identity shifts, focus sprints, daily reflections, and presence." />
+  <meta name="theme-color" content="#0b1116" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Stillwater" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #0b1116;
+      --surface: #121b22;
+      --surface-2: #17232c;
+      --border: #233340;
+      --text: #eef4f7;
+      --muted: #8ea3b0;
+      --accent: #5eead4;
+      --accent-dim: rgba(94, 234, 212, 0.14);
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 17, 22, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .header-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    main {
+      padding-top: 18px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #06211e;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      font-weight: 600;
+    }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .pill.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Timeline items */
+    .log-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .timestamp {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .shift-row {
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .shift-row span.old {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .shift-row span.new {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .delete-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .delete-link:hover { color: var(--danger); }
+
+    /* Focus Timer */
+    .timer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 8px;
+    }
+
+    .timer-ring {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin-bottom: 16px;
+    }
+
+    .timer-ring svg {
+      transform: rotate(-90deg);
+      width: 100%;
+      height: 100%;
+    }
+
+    .timer-display {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timer-time {
+      font-size: 40px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      width: 100%;
+    }
+
+    .preset-row button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .preset-row button.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* Reflection prompt */
+    .prompt-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 24px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(11, 17, 22, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .nav-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal h2 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .modal p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-list {
+      font-size: 13px;
+      color: var(--text);
+      padding-left: 18px;
+      margin-bottom: 14px;
+    }
+
+    .step-list li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9" opacity="0.7"></circle>
+            <path d="M5 13.5Q12 9 19 13.5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Stillwater</h1>
+          <p id="header-date">Steady over comfort</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="stat-pill" id="shift-count">0 shifts</div>
+        <button class="icon-btn" id="open-install-btn" title="Install / Offline" aria-label="Install app">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="open-data-btn" title="Data & Backup" aria-label="Data and Backup">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: MOMENTS / SHIFTS -->
+    <section id="view-shifts" class="view active">
+      <div class="card">
+        <div class="card-title">Log an Identity Shift</div>
+        <div class="card-sub">Catch the old default, choose the higher standard.</div>
+        <form id="shift-form">
+          <label for="shift-category">Habit Interrupt</label>
+          <select id="shift-category">
+            <option value="Unmotivation → Action & Discipline">Unmotivation → Action & Discipline</option>
+            <option value="Self-Judgment → Self-Respect">Self-Judgment → Self-Respect</option>
+            <option value="Validation → Quiet Confidence">Validation → Quiet Confidence</option>
+            <option value="Self-Doubt → Magnetism & Value">Self-Doubt → Magnetism & Value</option>
+          </select>
+
+          <label for="shift-old">Old default I caught</label>
+          <input type="text" id="shift-old" placeholder="e.g., Waiting to feel motivated to start" required />
+
+          <label for="shift-new">New move I chose</label>
+          <input type="text" id="shift-new" placeholder="e.g., Did 10 minutes immediately anyway" required />
+
+          <button type="submit" class="btn">Save Shift</button>
+        </form>
+      </div>
+
+      <div class="pills" id="filter-pills">
+        <button class="pill active" data-filter="All">All</button>
+        <button class="pill" data-filter="Unmotivation → Action & Discipline">Action</button>
+        <button class="pill" data-filter="Self-Judgment → Self-Respect">Self-Respect</button>
+        <button class="pill" data-filter="Validation → Quiet Confidence">Confidence</button>
+        <button class="pill" data-filter="Self-Doubt → Magnetism & Value">Magnetism</button>
+      </div>
+
+      <div id="shifts-list"></div>
+    </section>
+
+    <!-- VIEW 2: FOCUS SPRINT -->
+    <section id="view-focus" class="view">
+      <div class="card">
+        <div class="card-title">Focus Sprint</div>
+        <div class="card-sub">Pick one thing that moves you forward and lock in.</div>
+
+        <label for="sprint-task">One focus target</label>
+        <input type="text" id="sprint-task" placeholder="e.g., Build landing section / Study Chapter 3" />
+
+        <div class="preset-row">
+          <button type="button" class="active" data-mins="25">25 min</button>
+          <button type="button" data-mins="45">45 min</button>
+          <button type="button" data-mins="15">15 min</button>
+        </div>
+
+        <div class="timer-wrap">
+          <div class="timer-ring">
+            <svg viewBox="0 0 210 210">
+              <circle cx="105" cy="105" r="94" fill="none" stroke="#1e2d38" stroke-width="10"></circle>
+              <circle id="timer-progress" cx="105" cy="105" r="94" fill="none" stroke="#5eead4" stroke-width="10" stroke-linecap="round" stroke-dasharray="590.6" stroke-dashoffset="0"></circle>
+            </svg>
+            <div class="timer-display">
+              <div class="timer-time" id="timer-text">25:00</div>
+              <div class="timer-label" id="timer-status">Ready</div>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn" id="timer-toggle">Start</button>
+            <button type="button" class="btn btn-secondary" id="timer-reset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Completed Sprints</div>
+        <div class="card-sub" id="sprint-count-label">0 sprints finished</div>
+        <div id="sprints-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: REFLECTION -->
+    <section id="view-reflect" class="view">
+      <div class="card">
+        <div class="card-title">Daily Reflection</div>
+        <div class="card-sub">Step out of validation and into your own standard.</div>
+
+        <div class="prompt-box" id="daily-prompt-text"></div>
+        <button type="button" class="btn btn-secondary" id="new-prompt-btn" style="margin-bottom: 12px;">Next Prompt</button>
+
+        <form id="reflect-form">
+          <label for="reflect-answer">Your honest answer</label>
+          <textarea id="reflect-answer" placeholder="Write freely..." required></textarea>
+          <button type="submit" class="btn">Save Reflection</button>
+        </form>
+      </div>
+
+      <div id="reflections-list"></div>
+    </section>
+
+    <!-- VIEW 4: PRESENCE & STYLE -->
+    <section id="view-presence" class="view">
+      <div class="card">
+        <div class="card-title">Presence & Style</div>
+        <div class="card-sub">How you carry yourself, look, and hold energy today.</div>
+
+        <form id="presence-form">
+          <label for="presence-vibe">Energy / Vibe</label>
+          <input type="text" id="presence-vibe" placeholder="e.g., Calm, magnetic, unbothered" required />
+
+          <label for="presence-style">Outfit & Styling Note</label>
+          <input type="text" id="presence-style" placeholder="e.g., Clean silhouette, gold hoops, fresh scent" required />
+
+          <label for="presence-standard">Confidence Standard Practiced</label>
+          <input type="text" id="presence-standard" placeholder="e.g., Held eye contact, didn't over-explain" required />
+
+          <button type="submit" class="btn">Save Today's Presence</button>
+        </form>
+      </div>
+
+      <div id="presence-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <button class="nav-btn active" data-tab="view-shifts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+        </svg>
+        <span>Shifts</span>
+      </button>
+      <button class="nav-btn" data-tab="view-focus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 15"></polyline>
+        </svg>
+        <span>Focus</span>
+      </button>
+      <button class="nav-btn" data-tab="view-reflect">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"></path>
+        </svg>
+        <span>Reflect</span>
+      </button>
+      <button class="nav-btn" data-tab="view-presence">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21 8 13.8 2 9.4h7.6z"></path>
+        </svg>
+        <span>Presence</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Install / Offline Modal -->
+  <div class="modal-backdrop" id="install-modal">
+    <div class="modal">
+      <h2>Install Stillwater</h2>
+      <p>Keep Stillwater on your home screen. Once loaded once with internet, it opens offline anytime.</p>
+      <div id="native-install-wrap" style="display:none; margin-bottom: 12px;">
+        <button class="btn" id="native-install-btn">Install App Now</button>
+      </div>
+      <ol class="step-list">
+        <li><strong>iPhone (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>.</li>
+        <li><strong>Android (Chrome):</strong> Tap the <em>3 dots</em> → <em>Install app</em> or <em>Add to Home screen</em>.</li>
+      </ol>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="close-install-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & Backup Modal -->
+  <div class="modal-backdrop" id="data-modal">
+    <div class="modal">
+      <h2>Data & Backup</h2>
+      <p>All your shifts, sprints, reflections, and presence check-ins are stored locally on this device.</p>
+      <div class="modal-actions">
+        <button class="btn" id="export-json-btn">Export Backup (JSON)</button>
+        <button class="btn btn-secondary" id="export-csv-btn">Export Shifts (CSV)</button>
+        <button class="btn btn-danger" id="reset-all-btn">Reset All Data</button>
+        <button class="btn btn-secondary" id="close-data-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'stillwater_data_v1';
+    const PROMPTS = [
+      "Where did I look for outside validation today—and what changes when I validate myself instead?",
+      "If I fully trusted my own value right now, how would I carry myself differently?",
+      "What self-judgment can I drop tonight without lowering my standards?",
+      "What small action proves I am disciplined even when I feel unmotivated?",
+      "How can I style and present myself tomorrow so I feel grounded and magnetic?",
+      "What did I avoid to stay comfortable, and what is the 5-minute move to break it?"
+    ];
+
+    const defaultState = {
+      shifts: [],
+      sprints: [],
+      reflections: [],
+      presence: [],
+      promptIndex: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    let state = loadState();
+    let activeFilter = 'All';
+
+    // Date header
+    document.getElementById('header-date').textContent = new Date().toLocaleDateString(undefined, {
+      weekday: 'short', month: 'short', day: 'numeric'
+    }) + ' · Steady over comfort';
+
+    // Tab switching
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Helper: escape HTML
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // Shifts
+    document.getElementById('shift-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const category = document.getElementById('shift-category').value;
+      const oldHabit = document.getElementById('shift-old').value.trim();
+      const newMove = document.getElementById('shift-new').value.trim();
+      if (!oldHabit || !newMove) return;
+
+      state.shifts.unshift({
+        id: Date.now(),
+        category,
+        oldHabit,
+        newMove,
+        createdAt: new Date().toISOString()
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    document.getElementById('filter-pills').addEventListener('click', e => {
+      if (!e.target.classList.contains('pill')) return;
+      document.querySelectorAll('#filter-pills .pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      activeFilter = e.target.dataset.filter;
+      renderShifts();
+    });
+
+    function renderShifts() {
+      const list = document.getElementById('shifts-list');
+      document.getElementById('shift-count').textContent = `${state.shifts.length} ${state.shifts.length === 1 ? 'shift' : 'shifts'}`;
+      const items = activeFilter === 'All'
+        ? state.shifts
+        : state.shifts.filter(s => s.category === activeFilter);
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">No shifts logged yet. Catch one old default today.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.map(s => `
+        <div class="log-item">
+          <div class="log-top">
+            <span class="tag">${esc(s.category)}</span>
+            <span class="timestamp">${new Date(s.createdAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+          <div class="shift-row"><span class="old">${esc(s.oldHabit)}</span></div>
+          <div class="shift-row"><span class="new">→ ${esc(s.newMove)}</span></div>
+          <button class="delete-link" onclick="deleteItem('shifts', ${s.id})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    // Focus Timer
+    const CIRCUMFERENCE = 2 * Math.PI * 94;
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+
+    const timerText = document.getElementById('timer-text');
+    const timerProgress = document.getElementById('timer-progress');
+    const timerStatus = document.getElementById('timer-status');
+    const timerToggle = document.getElementById('timer-toggle');
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      timerText.textContent = `${mins}:${secs}`;
+      const offset = CIRCUMFERENCE * (1 - remainingSeconds / totalSeconds);
+      timerProgress.style.strokeDashoffset = offset;
+    }
+
+    document.querySelectorAll('.preset-row button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (timerInterval) return;
+        document.querySelectorAll('.preset-row button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        totalSeconds = Number(btn.dataset.mins) * 60;
+        remainingSeconds = totalSeconds;
+        timerStatus.textContent = 'Ready';
+        updateTimerUI();
+      });
+    });
+
+    timerToggle.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerToggle.textContent = 'Resume';
+        timerStatus.textContent = 'Paused';
+        return;
+      }
+      timerToggle.textContent = 'Pause';
+      timerStatus.textContent = 'Locked in';
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerUI();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerToggle.textContent = 'Start';
+          timerStatus.textContent = 'Done';
+          const task = document.getElementById('sprint-task').value.trim() || 'Focused session';
+          state.sprints.unshift({
+            id: Date.now(),
+            task,
+            minutes: Math.round(totalSeconds / 60),
+            createdAt: new Date().toISOString()
+          });
+          document.getElementById('sprint-task').value = '';
+          remainingSeconds = totalSeconds;
+          saveState();
+          updateTimerUI();
+        }
+      }, 1000);
+    });
+
+    document.getElementById('timer-reset').addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      remainingSeconds = totalSeconds;
+      timerToggle.textContent = 'Start';
+      timerStatus.textContent = 'Ready';
+      updateTimerUI();
+    });
+
+    function renderSprints() {
+      const list = document.getElementById('sprints-list');
+      document.getElementById('sprint-count-label').textContent = `${state.sprints.length} ${state.sprints.length === 1 ? 'sprint' : 'sprints'} finished`;
+      if (!state.sprints.length) {
+        list.innerHTML = `<div class="empty">No sprints finished yet.</div>`;
+        return;
+      }
+      list.innerHTML = state.sprints.map(sp => `
+        <div class="log-item">
+          <div class="log-top">
+            <span class="tag">${sp.minutes} min</span>
+            <span class="timestamp">${new Date(sp.createdAt).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+          <div class="shift-row"><span class="new">${esc(sp.task)}</span></div>
+          <button class="delete-link" onclick="deleteItem('sprints', ${sp.id})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    // Reflections
+    document.getElementById('new-prompt-btn').addEventListener('click', () => {
+      state.promptIndex = (state.promptIndex + 1) % PROMPTS.length;
+      saveState();
+    });
+
+    document.getElementById('reflect-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const answer = document.getElementById('reflect-answer').value.trim();
+      if (!answer) return;
+      state.reflections.unshift({
+        id: Date.now(),
+        prompt: PROMPTS[state.promptIndex],
+        answer,
+        createdAt: new Date().toISOString()
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    function renderReflections() {
+      document.getElementById('daily-prompt-text').textContent = PROMPTS[state.promptIndex % PROMPTS.length];
+      const list = document.getElementById('reflections-list');
+      if (!state.reflections.length) {
+        list.innerHTML = `<div class="empty">Your saved reflections will appear here.</div>`;
+        return;
+      }
+      list.innerHTML = state.reflections.map(r => `
+        <div class="log-item">
+          <div class="log-top">
+            <span class="timestamp">${new Date(r.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+          </div>
+          <div class="card-sub" style="margin-bottom:6px;">${esc(r.prompt)}</div>
+          <div class="shift-row"><span class="new">${esc(r.answer)}</span></div>
+          <button class="delete-link" onclick="deleteItem('reflections', ${r.id})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    // Presence & Style
+    document.getElementById('presence-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const vibe = document.getElementById('presence-vibe').value.trim();
+      const style = document.getElementById('presence-style').value.trim();
+      const standard = document.getElementById('presence-standard').value.trim();
+      if (!vibe || !style || !standard) return;
+
+      state.presence.unshift({
+        id: Date.now(),
+        vibe,
+        style,
+        standard,
+        createdAt: new Date().toISOString()
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    function renderPresence() {
+      const list = document.getElementById('presence-list');
+      if (!state.presence.length) {
+        list.innerHTML = `<div class="empty">No presence check-ins yet. Set today's tone.</div>`;
+        return;
+      }
+      list.innerHTML = state.presence.map(p => `
+        <div class="log-item">
+          <div class="log-top">
+            <span class="tag">${esc(p.vibe)}</span>
+            <span class="timestamp">${new Date(p.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
+          </div>
+          <div class="shift-row"><strong>Style:</strong> ${esc(p.style)}</div>
+          <div class="shift-row"><strong>Standard:</strong> ${esc(p.standard)}</div>
+          <button class="delete-link" onclick="deleteItem('presence', ${p.id})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteItem(key, id) {
+      state[key] = state[key].filter(item => item.id !== id);
+      saveState();
+    }
+
+    function renderAll() {
+      renderShifts();
+      renderSprints();
+      renderReflections();
+      renderPresence();
+    }
+
+    // Modals
+    const installModal = document.getElementById('install-modal');
+    const dataModal = document.getElementById('data-modal');
+    document.getElementById('open-install-btn').addEventListener('click', () => installModal.classList.add('open'));
+    document.getElementById('close-install-btn').addEventListener('click', () => installModal.classList.remove('open'));
+    document.getElementById('open-data-btn').addEventListener('click', () => dataModal.classList.add('open'));
+    document.getElementById('close-data-btn').addEventListener('click', () => dataModal.classList.remove('open'));
+
+    // Exports
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const date = new Date().toISOString().slice(0, 10);
+      downloadFile(`stillwater-backup-${date}.json`, JSON.stringify(state, null, 2), 'application/json');
+    });
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const date = new Date().toISOString().slice(0, 10);
+      const rows = [['Date', 'Category', 'Old Default', 'New Move']];
+      state.shifts.forEach(s => {
+        rows.push([
+          new Date(s.createdAt).toLocaleString(),
+          s.category,
+          `"${s.oldHabit.replace(/"/g, '""')}"`,
+          `"${s.newMove.replace(/"/g, '""')}"`
+        ]);
+      });
+      downloadFile(`stillwater-shifts-${date}.csv`, rows.map(r => r.join(',')).join('\n'), 'text/csv');
+    });
+
+    document.getElementById('reset-all-btn').addEventListener('click', () => {
+      if (confirm('Clear all saved Stillwater data on this device?')) {
+        state = { ...defaultState };
+        saveState();
+        dataModal.classList.remove('open');
+      }
+    });
+
+    // Native PWA Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('native-install-wrap').style.display = 'block';
+    });
+
+    document.getElementById('native-install-btn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('native-install-wrap').style.display = 'none';
+      installModal.classList.remove('open');
+    });
+
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Init
+    updateTimerUI();
+    renderAll();
+  </script>
+</body>
+</html>
